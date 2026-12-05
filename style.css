@@ -87,11 +87,12 @@ main {
 /* Cartes en verre */
 .grille { display: grid; gap: 1rem; grid-template-columns: 1fr; }
 @media (min-width: 700px)  { .grille { grid-template-columns: repeat(2, 1fr); } }
-/* 6 sites : 2 colonnes (une carte seule serait centrée), puis 3 + 3 sur grand écran */
+/* 7 sites : 2 colonnes (la carte seule est centrée), puis 4 + 3 sur grand écran (les 3 de la seconde rangée sont centrées) */
 @media (min-width: 700px) and (max-width: 999px) { .carte:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .5rem); } }
 @media (min-width: 1000px) {
-  .grille { grid-template-columns: repeat(6, 1fr); }
+  .grille { grid-template-columns: repeat(8, 1fr); }
   .carte { grid-column: span 2; }
+  .carte:nth-child(5) { grid-column: 2 / span 2; }
 }
 
 .carte {
@@ -113,6 +114,7 @@ main {
 .carte.culture { --tc: var(--menthe); }
 .carte.ia      { --tc: var(--rose); }
 .carte.morpho  { --tc: var(--violet); }
+.carte.pc      { --tc: #f2b84b; }
 
 .pastille {
   display: inline-grid; place-items: center;
