@@ -168,3 +168,23 @@ main {
 .acces-ok button { background: transparent; color: var(--bleu); padding: .15rem .6rem; font-size: .9rem; }
 .acces-erreur { min-height: 1.2em; margin: .5rem 0 0; color: var(--rose); font-size: .95rem; }
 [hidden] { display: none !important; }
+
+/* Recherche dans les 7 sites (résultats par-dessus les cartes, pour qu'elles ne bougent pas) */
+.cherche { position: relative; z-index: 5; max-width: 40rem; margin: 0 auto 1.1rem; }
+.cherche-loupe { position: absolute; left: .95rem; top: 1.45rem; width: 1.1rem; height: 1.1rem; margin-top: -.55rem; fill: none; stroke: var(--texte-doux); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.cherche input {
+  width: 100%; height: 2.9rem; padding: 0 1rem 0 2.7rem;
+  font: 400 1rem/1 var(--f-ui); color: var(--texte);
+  background: var(--verre); border: 1px solid var(--trait); border-radius: 999px;
+}
+.cherche input::placeholder { color: var(--texte-doux); }
+.cherche input:focus { outline: none; border-color: var(--cyan); background: var(--verre-clair); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 22%, transparent); }
+.cherche-res {
+  position: absolute; left: 0; right: 0; top: calc(100% + .5rem);
+  max-height: min(70vh, 36rem); overflow-y: auto; padding: .2rem 1rem .8rem;
+  background: rgba(6, 16, 40, .97); border: 1px solid var(--trait); border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45); color: var(--texte); font-size: .97rem;
+}
+.cherche-res[hidden] { display: none; }
+.cherche-res .fzr { margin-top: .2rem; border-top: 0; }
+@media (min-width: 1000px) and (max-height: 900px) { .cherche { margin-bottom: .8rem; } .cherche input { height: 2.6rem; } .cherche-loupe { top: 1.3rem; } }
