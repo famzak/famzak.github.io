@@ -15,6 +15,7 @@
   <script src="https://mikhub-dev.github.io/RoutineSite/famzak-verrou.js?v=6" data-portail="oui"></script>
   <!-- Mur des réussites : nombre de nouveautés dans l'en-tête -->
   <script src="https://mikhub-dev.github.io/RoutineSite/famzak-mur.js?v=1"></script>
+  <script src="https://mikhub-dev.github.io/RoutineSite/famzak-recherche.js?v=1" defer></script>
 </head>
 <body>
 
@@ -113,6 +114,12 @@
       <p class="acces-ok" id="acces-ok" hidden></p>
     </section>
 
+    <section class="cherche" id="cherche" role="search" hidden>
+      <svg class="cherche-loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+      <input id="fz-q" type="search" placeholder="Chercher dans les 7 sites : Pythagore, GPS, binomiale, ikigai…" aria-label="Chercher dans les 7 sites" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <div class="cherche-res" id="fz-res" hidden aria-live="polite"></div>
+    </section>
+
     <section class="grille" id="grille" aria-label="Les sites" hidden>
       <a class="carte math" href="https://mikhub-dev.github.io/MathSite/">
         <span class="pastille" aria-hidden="true">Ω</span>
@@ -174,7 +181,7 @@
     function ouvrir(a) {
       if (retour) { V.aller(retour, a, null, true); return; }
       if (!relie && V.relier) { relie = true; V.relier(V.SITES, V.lire); }   // liens propres, jeton ajouté au clic
-      form.hidden = true; ok.hidden = false; grille.hidden = false;
+      form.hidden = true; ok.hidden = false; grille.hidden = false; document.getElementById("cherche").hidden = false;
       murNouveautes();
       // Affiche le prénom (déchiffré avec le code par famzak-verrou.js), jamais le code ZF.
       ok.innerHTML = "Connecté : <b id=\"acces-nom\"></b> (" + (CLASSES[a.classe] || a.classe) + ") · <button type=\"button\" id=\"acces-changer\">Changer de code</button>";
@@ -224,6 +231,24 @@
     }
     var deja = V.lire();
     if (deja) ouvrir(deja); else champ.focus();
+  })();
+  </script>
+
+  <script>
+  /* Recherche dans les 7 sites (famzak-recherche.js, servi par RoutineSite) : les résultats sont regroupés par site.
+     Un clic sur un résultat ouvre la page dans son site (jeton de 5 minutes joint au clic par famzak-verrou.js). */
+  (function () {
+    var champ = document.getElementById("fz-q"), res = document.getElementById("fz-res"), zone = document.getElementById("cherche");
+    function vider() { res.hidden = true; res.innerHTML = ""; }
+    champ.addEventListener("focus", function () { if (window.FamZakRecherche) window.FamZakRecherche.prechauffer(); if (champ.value.trim()) chercher(); });
+    function chercher() {
+      if (!window.FamZakRecherche || !champ.value.trim()) return vider();
+      window.FamZakRecherche.completer(res, champ.value);
+      res.hidden = !res.querySelector(".fzr");
+    }
+    champ.addEventListener("input", chercher);
+    champ.addEventListener("keydown", function (e) { if (e.key === "Escape") { champ.value = ""; vider(); } });
+    document.addEventListener("click", function (e) { if (!zone.contains(e.target)) res.hidden = true; });
   })();
   </script>
 
