@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="mur.css">
   <!-- Vérification des codes ZF (même liste que MathSite et RoutineSite) -->
   <script src="https://mikhub-dev.github.io/RoutineSite/famzak-verrou.js?v=6" data-portail="oui"></script>
-  <!-- Mur des réussites : nombre de nouveautés dans l'en-tête -->
+  <!-- Mur des réussites : nombre de nouveautés dans l'en-tête et bandeau de la dernière réussite -->
   <script src="https://mikhub-dev.github.io/RoutineSite/famzak-mur.js?v=1"></script>
   <script src="https://mikhub-dev.github.io/RoutineSite/famzak-recherche.js?v=1" defer></script>
 </head>
@@ -120,6 +120,9 @@
       <div class="cherche-res" id="fz-res" hidden aria-live="polite"></div>
     </section>
 
+    <!-- Dernière réussite de la famille (rempli par famzak-mur.js une fois le code ZF connu) -->
+    <div id="famzak-mur-bandeau" hidden></div>
+
     <section class="grille" id="grille" aria-label="Les sites" hidden>
       <a class="carte math" href="https://mikhub-dev.github.io/MathSite/">
         <span class="pastille" aria-hidden="true">Ω</span>
@@ -195,6 +198,7 @@
     function murNouveautes() {
       $liens.hidden = false;
       var M = window.FamZakMur; if (!M) return;
+      M.rafraichirBandeau();
       var vu = ""; try { vu = localStorage.getItem("famzak:mur:vu") || ""; } catch (e) {}
       M.lire(60).then(function (d) {
         var n = (d.reussites || []).filter(function (r) { return !r.moi && !r.cache && (!vu || r.date > vu); }).length;

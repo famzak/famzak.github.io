@@ -188,3 +188,7 @@ main {
 .cherche-res[hidden] { display: none; }
 .cherche-res .fzr { margin-top: .2rem; border-top: 0; }
 @media (min-width: 1000px) and (max-height: 900px) { .cherche { margin-bottom: .8rem; } .cherche input { height: 2.6rem; } .cherche-loupe { top: 1.3rem; } }
+
+/* Bandeau « Dernière réussite de la famille » (contenu et couleurs : famzak-mur.js) : aligné sur les cartes, sous les résultats de recherche */
+main #famzak-mur-bandeau { z-index: 1; width: 100%; max-width: none; margin: 0 auto 1.1rem; }
+@media (min-width: 1000px) and (max-height: 900px) { main #famzak-mur-bandeau { margin-bottom: .8rem; padding-block: 6px; } }
